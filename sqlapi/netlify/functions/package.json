@@ -1,0 +1,9 @@
+{
+  "name": "sql-dashboard-functions",
+  "version": "1.0.0",
+  "description": "Netlify functions for SQL Accounting Dashboard",
+  "main": "index.js",
+  "dependencies": {
+    "axios": "^1.6.2"
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test Quotation Create</title></head>
+<body>
+  <h1>Test Quotation Creation</h1>
+  <pre id="result"></pre>
+
+  <button onclick="testCreate()">Test Create Quotation</button>
+
+  <script>
+    async function testCreate() {
+      const payload = {
+        code: '300-C0001',
+        docdate: '2026-01-23',
+        docamt: 999,
+        description: 'Browser test'
+      };
+
+      const result = document.getElementById('result');
+      result.textContent = 'Sending...';
+
+      try {
+        const response = await fetch('/api/quotations', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const text = await response.text();
+        result.textContent = 'Status: ' + response.status + '\n\n' + text;
+
+        if (response.status === 200) {
+          const data = JSON.parse(text);
+          result.textContent += '\n\n✅ SUCCESS!\nCreated: ' + data.docno;
+        } else {
+          result.textContent += '\n\n❌ FAILED';
+        }
+      } catch (error) {
+        result.textContent = 'Error: ' + error.message;
+      }
+    }
+  </script>
+</body>
+</html>

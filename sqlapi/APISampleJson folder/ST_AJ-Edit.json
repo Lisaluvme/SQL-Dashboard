@@ -1,0 +1,31 @@
+{
+   "docno": "--AJ-Test--",
+   "docdate": "2025-08-04",
+   "description": "Stock Adjustment - Edited",
+   "remark": "By Cath",
+   "updatecount": 1,
+   "sdsdocdetail": [
+      {
+         "seq": 1,
+         "itemcode": "ISCT",
+         "description": "Industrial Style Round Coffee Table with Metal Leg",
+         "qty": "5.00",
+         "uom": "UNIT",
+         "unitcost": "221.50"
+      },
+      {
+         "seq": 2,
+         "itemcode": "OL/LED/Beige",
+         "description": "Solvin LED solar-powered pendant lamp, outdoor(Beige)",
+         "qty": "3.00",
+         "unitcost": "122.75"
+      },
+      {
+         "seq": 3,
+         "itemcode": "MISC",
+         "description": "FREE Gift",
+         "qty": "1.00",
+         "unitcost": "10"
+      }
+   ]
+}

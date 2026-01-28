@@ -1,0 +1,12 @@
+{
+    "docno": "--SOJO-Test--",
+    "docdate": "2025-11-04",
+    "code":"300-E0001",
+    "description": "Job Order From SO",
+    "itemcode": "BOM-02/Red",
+    "qty": "3.00",
+    "uom": "UNIT",
+    "fromdoctype": "SO",
+    "fromdockey": 51,
+    "fromdtlkey": 53
+}

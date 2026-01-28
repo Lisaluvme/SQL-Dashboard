@@ -1,0 +1,31 @@
+{
+    "docno": "--OR-Test--",
+    "doctype": "OR",
+    "docdate": "2025-08-25",
+    "description": "99 Speedmart",
+    "paymentmethod": "310-001",
+    "chequenumber": "E-Wallet",
+    "bankcharge": "0.00",
+    "sdsdocdetail": [
+        {
+            "seq": 1,
+            "code": "921-000",
+            "description": "A4 Paper",
+            "tax": "",
+            "taxrate": "",
+            "taxamt": "0.00",
+            "taxinclusive": false,
+            "amount": "11.50"
+        },
+        {
+            "seq": 2,
+            "code": "921-000",
+            "description": "Toilet Paper",
+            "tax": "",
+            "taxrate": "",
+            "taxamt": "0.00",
+            "taxinclusive": false,
+            "amount": "50.50"
+        }
+    ]
+}

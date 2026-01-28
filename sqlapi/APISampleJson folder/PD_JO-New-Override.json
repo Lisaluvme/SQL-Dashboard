@@ -1,0 +1,25 @@
+{
+    "docno": "--JO-Test--",
+    "docdate": "2025-11-04",
+    "code":"300-G0002",
+    "description": "Job Order",
+    "itemcode": "BOM-01/Black",
+    "qty": "2.00",
+    "uom": "UNIT",
+    "sdsdocdetail": [
+      {
+         "seq":1,
+         "itemcode":"ISCT",
+         "description":"Industrial Style Round Coffee Table with Metal Leg what ever lah",
+         "qty":"10",
+         "uom":"UNIT"
+      },
+      {
+         "seq":2,
+         "itemcode":"MISC",
+         "description":"Misc lor",
+         "qty":"1",
+         "uom":"UNIT"
+      }
+    ]
+}

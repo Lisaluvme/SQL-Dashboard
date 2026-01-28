@@ -1,0 +1,25 @@
+services:
+  # Web Service
+  - type: web
+    name: sql-api-backend
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+    region: singapore
+
+    # Environment Variables (Set these in Render Dashboard)
+    # API_ACCESS_KEY
+    # API_SECRET_KEY
+    # API_BASE_URL
+    # API_SERVICE
+    # API_REGION
+    # GLM_API_KEY
+    # GLM_API_BASE_URL
+
+    # Auto-deploy from main branch
+    branch: main

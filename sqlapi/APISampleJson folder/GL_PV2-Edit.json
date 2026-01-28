@@ -1,0 +1,74 @@
+{
+   "docno": "--PV-Test--",
+   "doctype": "PV",
+   "docdate": "2025-09-25",
+   "companyname": "Erza Scarlet",
+   "description": "Erza Scarlet",
+   "address1": "No 1",
+   "address2": "",
+   "address3": "40170 Shah Alam",
+   "address4": "Selangor Malaysia",
+   "postcode": "40170",
+   "city": "Shah Alam",
+   "state": "Selangor",
+   "country": "MY",
+   "phone1": "016-3216587",
+   "paymentmethod": "310-001",
+   "chequenumber": "Giro",
+   "bankcharge": "0.00",
+   "tin": "01254878",
+   "idtype": 2,
+   "idno": "770808105858",
+   "updatecount": 1,
+   "sdsdocdetail": [
+      {
+         "seq": 1,
+         "code": "904-000",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet",
+         "tax": "",
+         "taxrate": "",
+         "taxamt": "0.00",
+         "taxinclusive": "False",
+         "amount": 5000
+      },
+      {
+         "seq": 2,
+         "code": "420-000",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet - EPF",
+         "tax": "",
+         "taxrate": "",
+         "taxamt": "0.00",
+         "taxinclusive": "False",
+         "amount": -550
+      },
+      {
+         "seq": 3,
+         "code": "430-000",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet - Socso",
+         "tax": "",
+         "taxrate": "",
+         "taxamt": "0.00",
+         "taxinclusive": "False",
+         "amount": -24.75
+      },
+      {
+         "seq": 4,
+         "code": "430-200",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet - EIS",
+         "tax": "",
+         "taxrate": "",
+         "taxinclusive": "False",
+         "amount": -9.9
+      },
+      {
+         "seq": 5,
+         "code": "430-100",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet - PCB",
+         "tax": "",
+         "taxrate": "",
+         "taxamt": "0.00",
+         "taxinclusive": "False",
+         "amount": -59.95
+      }
+   ]
+}

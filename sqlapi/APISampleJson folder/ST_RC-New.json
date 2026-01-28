@@ -1,0 +1,23 @@
+{
+    "docno": "--RC-Test--",
+    "docdate": "2025-08-04",
+    "description": "Stock Received",
+    "remark": "By Cat",
+    "sdsdocdetail": [
+        {
+            "seq": 1,
+            "itemcode": "ISCT",
+            "description": "Industrial Style Round Coffee Table with Metal Leg",
+            "qty": "5.00",
+            "uom": "UNIT",
+            "unitcost": "221.50"
+        },
+        {
+            "seq": 2,
+            "itemcode": "MF-Bolster",
+            "description": "Microfiber Soft Bolster with 100% cotton fabric",
+            "qty": "2.00",
+            "unitcost": "22.75"
+        }
+    ]
+}

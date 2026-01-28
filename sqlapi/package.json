@@ -1,0 +1,40 @@
+{
+  "name": "sql-accounting-dashboard",
+  "version": "1.0.0",
+  "description": "SQL Accounting Dashboard - Real-time financial overview using SQL.com.my RESTful API",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node testConnection.js",
+    "explore": "node exploreAPI.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "keywords": [
+    "sql",
+    "accounting",
+    "dashboard",
+    "api",
+    "rest",
+    "financial"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-signer": "^3.971.0",
+    "aws-sdk": "^2.1693.0",
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2"
+  }
+}

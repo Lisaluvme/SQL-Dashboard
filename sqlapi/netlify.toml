@@ -1,0 +1,19 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  # Set timeout to 30 seconds (max for Netlify Pro, 60 seconds)
+  timeout = 30
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/index/:splat"
+  status = 200
+  force = true
+
+[dev]
+  command = "npm start"
+  port = 3000
+  publish = "public"

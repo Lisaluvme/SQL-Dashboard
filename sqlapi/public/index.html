@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Accounting Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Loading financial data...</p>
+  </div>
+
+  <!-- Error Notification -->
+  <div id="error-notification" class="notification error" style="display: none;">
+    <span class="notification-icon">⚠️</span>
+    <span class="notification-message"></span>
+    <button class="notification-close" onclick="this.parentElement.style.display='none'">×</button>
+  </div>
+
+  <!-- Warning Notification -->
+  <div id="warning-notification" class="notification warning" style="display: none;">
+    <span class="notification-icon">ℹ️</span>
+    <span class="notification-message"></span>
+    <button class="notification-close" onclick="this.parentElement.style.display='none'">×</button>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="header-title">SQL Accounting Dashboard</h1>
+      <p class="header-subtitle">Real-time financial overview</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="dashboard.loadAllData()">
+        <span class="btn-icon">🔄</span>
+        Refresh Data
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+      <button class="tab-button active" onclick="switchTab('overview')">
+        <span class="tab-icon">📊</span>
+        <span class="tab-label">Overview</span>
+      </button>
+      <button class="tab-button" onclick="switchTab('quotations')">
+        <span class="tab-icon">📄</span>
+        <span class="tab-label">Quotations</span>
+      </button>
+      <button class="tab-button" onclick="switchTab('invoices')">
+        <span class="tab-icon">🧾</span>
+        <span class="tab-label">Invoices</span>
+      </button>
+      <button class="tab-button" onclick="switchTab('receipts')">
+        <span class="tab-icon">💵</span>
+        <span class="tab-label">Receipts</span>
+      </button>
+      <button class="tab-button" onclick="switchTab('vouchers')">
+        <span class="tab-icon">💳</span>
+        <span class="tab-label">Vouchers</span>
+      </button>
+      <button class="tab-button" onclick="switchTab('delivery-orders')">
+        <span class="tab-icon">🚚</span>
+        <span class="tab-label">Delivery Orders</span>
+      </button>
+      <button class="tab-button" onclick="switchTab('purchase-orders')">
+        <span class="tab-icon">🛒</span>
+        <span class="tab-label">Purchase Orders</span>
+      </button>
+      <button class="tab-button" onclick="switchTab('stock-items')">
+        <span class="tab-icon">📦</span>
+        <span class="tab-label">Stock Items</span>
+      </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <!-- Overview Tab -->
+      <div id="tab-overview" class="tab-pane active">
+    <!-- Key Metrics Section -->
+    <section class="metrics-section">
+      <h2 class="section-title">Key Financial Metrics</h2>
+      
+      <div class="metrics-grid">
+        <!-- Bank Balance Card -->
+        <div class="metric-card">
+          <div class="metric-header">
+            <h3 class="metric-title">Bank Balance</h3>
+            <span class="metric-icon">💰</span>
+          </div>
+          <div class="metric-body">
+            <p class="metric-value" id="bank-balance">RM 0.00</p>
+            <p class="metric-subtitle" id="bank-balance-updated">Last updated: -</p>
+            <div class="metric-details">
+              <span id="bank-sales-count">0 invoices</span>
+              <span id="bank-payments-count">0 payments</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Receivables Card -->
+        <div class="metric-card">
+          <div class="metric-header">
+            <h3 class="metric-title">Account Receivables</h3>
+            <span class="metric-icon">📊</span>
+          </div>
+          <div class="metric-body">
+            <p class="metric-value" id="receivables-total">RM 0.00</p>
+            <p class="metric-subtitle" id="receivables-count">0 customers</p>
+            <div class="metric-details">
+              <span class="metric-detail-item">
+                <span class="detail-label">Overdue:</span>
+                <span class="detail-value negative" id="receivables-overdue">RM 0.00</span>
+              </span>
+              <span class="metric-detail-item">
+                <span class="detail-label">Current:</span>
+                <span class="detail-value positive" id="receivables-current">RM 0.00</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue Card -->
+        <div class="metric-card">
+          <div class="metric-header">
+            <h3 class="metric-title">Revenue</h3>
+            <span class="metric-icon">📈</span>
+          </div>
+          <div class="metric-body">
+            <p class="metric-value positive" id="revenue">RM 0.00</p>
+            <p class="metric-subtitle" id="summary-period">-</p>
+            <div class="metric-details">
+              <span class="growth-indicator" id="revenue-growth">N/A</span>
+              <span class="metric-detail-item">
+                <span class="detail-label">vs Last Month</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expenses Card -->
+        <div class="metric-card">
+          <div class="metric-header">
+            <h3 class="metric-title">Expenses</h3>
+            <span class="metric-icon">💸</span>
+          </div>
+          <div class="metric-body">
+            <p class="metric-value negative" id="expenses">RM 0.00</p>
+            <p class="metric-subtitle" id="summary-period">-</p>
+            <div class="metric-details">
+              <span class="metric-detail-item">
+                <span class="detail-label">Purchase Invoices</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profit Card -->
+        <div class="metric-card">
+          <div class="metric-header">
+            <h3 class="metric-title">Net Profit</h3>
+            <span class="metric-icon">💎</span>
+          </div>
+          <div class="metric-body">
+            <p class="metric-value" id="profit">RM 0.00</p>
+            <p class="metric-subtitle" id="summary-period">-</p>
+            <div class="metric-details">
+              <span class="metric-detail-item">
+                <span class="detail-label">Profit Margin:</span>
+                <span class="detail-value" id="profit-margin">0%</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-section">
+      <h2 class="section-title">Financial Overview</h2>
+      <div class="chart-container">
+        <canvas id="revenue-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- Aging Breakdown Section -->
+    <section class="aging-section">
+      <h2 class="section-title">Aging Breakdown</h2>
+      <div class="aging-container" id="aging-breakdown">
+        <div class="aging-item">
+          <span class="aging-label">Current (0-30 days):</span>
+          <span class="aging-value">RM 0.00</span>
+        </div>
+        <div class="aging-item">
+          <span class="aging-label">31-60 Days:</span>
+          <span class="aging-value">RM 0.00</span>
+        </div>
+        <div class="aging-item">
+          <span class="aging-label">61-90 Days:</span>
+          <span class="aging-value">RM 0.00</span>
+        </div>
+        <div class="aging-item">
+          <span class="aging-label">91-120 Days:</span>
+          <span class="aging-value">RM 0.00</span>
+        </div>
+        <div class="aging-item">
+          <span class="aging-label">120+ Days Overdue:</span>
+          <span class="aging-value aging-overdue">RM 0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Chatbot Section (part of Overview) -->
+    <section class="chat-section">
+      <h2 class="section-title">AI Assistant <span style="font-size: 0.8em; font-weight: normal; color: #666;">Powered by GLM Flash</span></h2>
+      <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-message bot-message">
+            <div class="message-avatar">🤖</div>
+            <div class="message-content">
+              <div class="message-text">
+                Hello! I'm your AI accounting assistant. I can help you with:
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                  <li>Answering questions about your accounts</li>
+                  <li>Creating quotations, invoices, purchase orders, and delivery orders</li>
+                  <li>Explaining financial reports and aging</li>
+                  <li>Providing insights from your data</li>
+                </ul>
+                <p style="margin: 10px 0 0 0;">How can I help you today?</p>
+              </div>
+              <div class="message-time">Just now</div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-container">
+          <form id="chat-form" onsubmit="sendChatMessage(event)" class="chat-form">
+            <input
+              type="text"
+              id="chat-input"
+              class="chat-input"
+              placeholder="Ask me to create a quotation, explain your aging report, or any accounting question..."
+              autocomplete="off"
+            />
+            <button type="submit" class="chat-send-btn" id="chat-send-btn">
+              <span id="send-icon">Send</span>
+              <span id="sending-icon" style="display: none;">...</span>
+            </button>
+          </form>
+          <div class="chat-suggestions">
+            <button class="suggestion-btn" onclick="sendSuggestion('Create a quotation for 300-C0001 for RM 5000')">Create quotation</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('Explain my aging breakdown')">Explain aging</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('Show me my recent quotations')">Recent quotations</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('What are account receivables?')">What are receivables?</button>
+          </div>
+        </div>
+      </div>
+    </section>
+      </div>
+
+      <!-- Invoices Tab -->
+      <div id="tab-invoices" class="tab-pane">
+    <!-- Sales Invoices Section -->
+    <section class="data-section">
+      <h2 class="section-title">Sales Invoices (Top 100)</h2>
+      <div class="section-header">
+        <button class="btn btn-secondary" onclick="dashboard.loadInvoices()">
+          <span class="btn-icon">🔄</span>
+          Refresh
+        </button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table" id="invoices-table">
+          <thead>
+            <tr>
+              <th>Doc No</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="invoices-body">
+            <tr>
+              <td colspan="5" class="text-center">Loading invoices...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      </div>
+
+      <!-- Quotations Tab -->
+      <div id="tab-quotations" class="tab-pane">
+    <!-- Quotations Section -->
+    <section class="data-section">
+      <h2 class="section-title">Sales Quotations</h2>
+      <div class="section-header">
+        <button class="btn btn-primary" onclick="showCreateQuotationModal()">
+          <span class="btn-icon">+</span>
+          Create Quotation
+        </button>
+        <button class="btn btn-secondary" onclick="dashboard.loadQuotations()">
+          <span class="btn-icon">🔄</span>
+          Refresh
+        </button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table" id="quotations-table">
+          <thead>
+            <tr>
+              <th>Doc No</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="quotations-body">
+            <tr>
+              <td colspan="5" class="text-center">Loading quotations...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      </div>
+
+      <!-- Receipts Tab -->
+      <div id="tab-receipts" class="tab-pane">
+    <!-- Official Receipts Section -->
+    <section class="data-section">
+      <h2 class="section-title">Official Receipts</h2>
+      <div class="section-header">
+        <button class="btn btn-secondary" onclick="dashboard.loadOfficialReceipts()">
+          <span class="btn-icon">🔄</span>
+          Refresh
+        </button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table" id="receipts-table">
+          <thead>
+            <tr>
+              <th>Doc No</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="receipts-body">
+            <tr>
+              <td colspan="5" class="text-center">Loading receipts...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      </div>
+
+      <!-- Vouchers Tab -->
+      <div id="tab-vouchers" class="tab-pane">
+    <!-- Payment Vouchers Section -->
+    <section class="data-section">
+      <h2 class="section-title">Payment Vouchers</h2>
+      <div class="section-header">
+        <button class="btn btn-secondary" onclick="dashboard.loadPaymentVouchers()">
+          <span class="btn-icon">🔄</span>
+          Refresh
+        </button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table" id="payment-vouchers-table">
+          <thead>
+            <tr>
+              <th>Doc No</th>
+              <th>Date</th>
+              <th>Payee</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="payment-vouchers-body">
+            <tr>
+              <td colspan="5" class="text-center">Loading payment vouchers...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      </div>
+
+      <!-- Delivery Orders Tab -->
+      <div id="tab-delivery-orders" class="tab-pane">
+    <!-- Delivery Orders Section -->
+    <section class="data-section">
+      <h2 class="section-title">Delivery Orders</h2>
+      <div class="section-header">
+        <button class="btn btn-secondary" onclick="dashboard.loadDeliveryOrders()">
+          <span class="btn-icon">🔄</span>
+          Refresh
+        </button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table" id="delivery-orders-table">
+          <thead>
+            <tr>
+              <th>Doc No</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="delivery-orders-body">
+            <tr>
+              <td colspan="5" class="text-center">Loading delivery orders...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      </div>
+
+      <!-- Purchase Orders Tab -->
+      <div id="tab-purchase-orders" class="tab-pane">
+    <!-- Purchase Orders Section -->
+    <section class="data-section">
+      <h2 class="section-title">Purchase Orders</h2>
+      <div class="section-header">
+        <button class="btn btn-secondary" onclick="dashboard.loadPurchaseOrders()">
+          <span class="btn-icon">🔄</span>
+          Refresh
+        </button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table" id="purchase-orders-table">
+          <thead>
+            <tr>
+              <th>Doc No</th>
+              <th>Date</th>
+              <th>Supplier</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="purchase-orders-body">
+            <tr>
+              <td colspan="5" class="text-center">Loading purchase orders...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      </div>
+
+      <!-- Stock Items Tab -->
+      <div id="tab-stock-items" class="tab-pane">
+    <!-- Stock Items Section -->
+    <section class="data-section">
+      <h2 class="section-title">Stock Items</h2>
+      <div class="section-header">
+        <button class="btn btn-secondary" onclick="dashboard.loadStockItems()">
+          <span class="btn-icon">🔄</span>
+          Refresh
+        </button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table" id="stock-items-table">
+          <thead>
+            <tr>
+              <th>Item Code</th>
+              <th>Description</th>
+              <th>UOM</th>
+              <th>Stock Qty</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="stock-items-body">
+            <tr>
+              <td colspan="5" class="text-center">Loading stock items...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      </div>
+    </div>
+
+    <!-- Recent Activities Section (shown on all tabs) -->
+    <section class="activities-section">
+      <h2 class="section-title">Recent AI Activities</h2>
+      <div class="activities-container" id="activities-container">
+        <p class="loading-message">Loading activities...</p>
+      </div>
+      <div class="activities-header">
+        <button class="btn btn-secondary btn-sm" onclick="refreshActivities()">
+          <span class="btn-icon">🔄</span>
+          Refresh
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="clearActivities()">
+          <span class="btn-icon">🗑️</span>
+          Clear
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create Quotation Modal -->
+  <div id="quotation-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Create Sales Quotation</h2>
+        <button class="modal-close" onclick="hideCreateQuotationModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="quotation-form" onsubmit="createQuotation(event)">
+          <div class="form-group">
+            <label for="qt-customer">Customer Code *</label>
+            <select id="qt-customer" name="code" required>
+              <option value="">-- Select Customer --</option>
+              <option value="300-C0001">300-C0001 - C ART TECHNOLOGY HUB</option>
+              <option value="300-C0002">300-C0002 - CASH SALES</option>
+              <option value="300-A0001">300-A0001 - A HOME FURNISHING & SERVICE</option>
+              <option value="300-A0012">300-A0012 - AWC</option>
+              <option value="300-D0001">300-D0001 - DREAM VILLA FURNITURE</option>
+              <option value="300-E0001">300-E0001 - EIGHT INFINITE CONCEPT</option>
+              <option value="300-G0001">300-G0001 - GOGO HOME DECOR</option>
+              <option value="300-G0002">300-G0002 - G DELUXE HOTEL</option>
+              <option value="300-G0003">300-G0003 - GOHILLSINTERNATIONALGROUP</option>
+              <option value="300-H0001">300-H0001 - YASQUARE</option>
+              <option value="300-T0001">300-T0001 - THAI TEA TRADING</option>
+              <option value="300-W0001">300-W0001 - WOODY FURNITURE ENTERPRISE</option>
+            </select>
+            <small style="color: #666; font-size: 0.85em;">Only valid customers from your database</small>
+          </div>
+          <div class="form-group">
+            <label for="qt-date">Date *</label>
+            <input type="date" id="qt-date" name="docdate" required>
+          </div>
+          <div class="form-group">
+            <label for="qt-amount">Amount *</label>
+            <input type="number" id="qt-amount" name="docamt" step="0.01" required placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label for="qt-description">Description</label>
+            <textarea id="qt-description" name="description" rows="3" placeholder="Enter description..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Create Quotation</button>
+            <button type="button" class="btn btn-secondary" onclick="hideCreateQuotationModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Quotation Modal -->
+  <div id="view-quotation-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 700px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Sales Quotation Details</h2>
+        <button class="modal-close" onclick="hideViewQuotationModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="quotation-details">
+          <p style="text-align: center; color: #666;">Loading quotation details...</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="hideViewQuotationModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Invoice Modal -->
+  <div id="view-invoice-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 700px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Sales Invoice Details</h2>
+        <button class="modal-close" onclick="hideViewInvoiceModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="invoice-details">
+          <p style="text-align: center; color: #666;">Loading invoice details...</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="hideViewInvoiceModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script>
+    // Tab switching function
+    function switchTab(tabName) {
+      // Hide all tab panes
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.remove('active');
+      });
+
+      // Remove active class from all tab buttons
+      document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Show selected tab pane
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+
+      // Add active class to clicked button
+      event.target.closest('.tab-button').classList.add('active');
+
+      // Load data for the tab if needed
+      if (tabName === 'quotations') {
+        dashboard.loadQuotations();
+      } else if (tabName === 'invoices') {
+        dashboard.loadInvoices();
+      } else if (tabName === 'receipts') {
+        dashboard.loadOfficialReceipts();
+      } else if (tabName === 'vouchers') {
+        dashboard.loadPaymentVouchers();
+      } else if (tabName === 'delivery-orders') {
+        dashboard.loadDeliveryOrders();
+      } else if (tabName === 'purchase-orders') {
+        dashboard.loadPurchaseOrders();
+      } else if (tabName === 'stock-items') {
+        dashboard.loadStockItems();
+      }
+    }
+  </script>
+  <script>
+    // Check API status on load
+    async function checkAPIStatus() {
+      try {
+        const response = await fetch('/api/version');
+        if (response.ok) {
+          const data = await response.json();
+          const apiStatus = document.getElementById('api-status');
+          const apiVersion = document.getElementById('api-version');
+          if (apiStatus) {
+            apiStatus.textContent = 'Connected';
+            apiStatus.className = 'info-value positive';
+          }
+          if (apiVersion) {
+            apiVersion.textContent = data.version || 'Unknown';
+          }
+        } else {
+          throw new Error('API not responding');
+        }
+      } catch (error) {
+        const apiStatus = document.getElementById('api-status');
+        const apiVersion = document.getElementById('api-version');
+        if (apiStatus) {
+          apiStatus.textContent = 'Disconnected';
+          apiStatus.className = 'info-value negative';
+        }
+        if (apiVersion) {
+          apiVersion.textContent = 'N/A';
+        }
+        console.error('API Status Check:', error);
+      }
+    }
+
+    // Update last sync time
+    function updateLastSync() {
+      const now = new Date();
+      const lastSync = document.getElementById('last-sync');
+      if (lastSync) {
+        lastSync.textContent = now.toLocaleString();
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAPIStatus();
+      updateLastSync();
+
+      // Update sync time every minute
+      setInterval(updateLastSync, 60000);
+
+      // Close modals when clicking outside
+      window.onclick = function(event) {
+        const quotationModal = document.getElementById('quotation-modal');
+        const viewQuotationModal = document.getElementById('view-quotation-modal');
+        const viewInvoiceModal = document.getElementById('view-invoice-modal');
+
+        if (event.target === quotationModal) {
+          hideCreateQuotationModal();
+        }
+        if (event.target === viewQuotationModal) {
+          hideViewQuotationModal();
+        }
+        if (event.target === viewInvoiceModal) {
+          hideViewInvoiceModal();
+        }
+      };
+    });
+  </script>
+</body>
+</html>

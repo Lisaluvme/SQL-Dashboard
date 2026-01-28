@@ -1,0 +1,2 @@
+Last deployment: 2025-01-27
+Netlify functions with full GLM AI chat integration

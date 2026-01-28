@@ -1,0 +1,36 @@
+{
+    "code": "0Test-Cust",
+    "companyname": "Meow House Sdn Bhd",
+    "sdsbranch": [
+        {
+            "branchtype": "B",
+            "branchname": "BILLING",
+            "address1": "Address 1 - Edited",
+            "address2": "Address 2 - Edited",
+            "address3": "Address 3 - Edited",
+            "address4": "Address 4 - Edited",
+            "postcode": "52000",
+            "city": "Kuala Lumpur",
+            "state": "Wp Kuala Lumpur",
+            "country": "MY",
+            "attention": "Ms Woo",
+            "phone1": "03-65218792",
+            "email": "woo@meow.com.my"
+        },
+        {
+            "branchtype": "D",
+            "branchname": "Setia Alam",
+            "address1": "Address 1 - New",
+            "address2": "Address 2 - New",
+            "address3": "Address 3 - New",
+            "address4": "Address 4 - New",
+            "postcode": "40170",
+            "city": "Shah Alam",
+            "state": "Selangor",
+            "country": "MY",
+            "attention": "Ms Meow",
+            "phone1": "03-78901233",
+            "email": "meow@meow.com.my"
+        }
+    ]
+}

@@ -1,0 +1,49 @@
+{
+   "docno":"--IV-Test--",
+   "docdate":"2025-07-10",
+   "code":"300-G0002",
+   "companyname":"G DELUXE HOTEL 123",
+   "description":"Invoice",
+   "sdsdocdetail":[
+      {
+         "seq":1,
+         "itemcode":"ISCT",
+         "description":"Industrial Style Round Coffee Table with Metal Leg what ever lah",
+         "qty":"10",
+         "uom":"UNIT",
+         "unitprice":"305.50",
+         "disc":"",
+         "tax":"SVE",
+         "taxrate":"6%",
+         "taxamt":"0.00",
+         "taxinclusive":false,
+         "amount":"3055.00",
+         "account":"500-200"
+      },
+      {
+         "seq":2,
+         "itemcode":"MISC",
+         "description":"Misc lor",
+         "qty":"1",
+         "uom":"UNIT",
+         "unitprice":"1.50",
+         "disc":"",
+         "tax":"",
+         "taxrate":"",
+         "taxamt":"0.00",
+         "taxinclusive":false,
+         "amount":"1.50"
+      },
+      {
+         "seq":3,
+         "itemcode":"BOM-01/Black",
+         "description":"Premium PU Leather Ultimate Gaming Chair (Black)",
+         "qty":"1",
+         "uom":"UNIT",
+         "unitprice":"750",
+         "disc":"",
+         "tax":"SV",
+         "taxrate":"8%"
+      }
+   ]
+}

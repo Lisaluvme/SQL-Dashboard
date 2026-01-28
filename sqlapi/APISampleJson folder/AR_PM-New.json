@@ -1,0 +1,25 @@
+{
+   "docno":"--PM Test--",
+   "code":"300-G0002",
+   "docdate":"2025-08-04",
+   "postdate":"2025-08-04",
+   "description":"Payment For A/c",
+   "paymentmethod":"310-001",
+   "chequenumber":"Giro 123458",
+   "docamt":"3000.50",
+   "bankcharge":"0.00",
+   "sdsknockoff":[
+      {
+         "doctype":"IV",
+         "docno":"IV-00011",
+         "koamt":"2000.00",
+         "knockoff":true
+      },
+      {
+         "doctype":"DN",
+         "docno":"DN-00002",
+         "koamt":"300.00",
+         "knockoff":true
+      }
+   ]
+}

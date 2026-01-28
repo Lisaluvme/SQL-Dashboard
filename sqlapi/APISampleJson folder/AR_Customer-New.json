@@ -1,0 +1,21 @@
+{
+    "code": "0Test-Cust",
+    "companyname": "Meow House",
+    "sdsbranch": [
+        {
+            "branchtype": "B",
+            "branchname": "BILLING",
+            "address1": "Address 1",
+            "address2": "Address 2",
+            "address3": "Address 3",
+            "address4": "Address 4",
+            "postcode": "52000",
+            "city": "Kuala Lumpur",
+            "state": "Wp Kuala Lumpur",
+            "country": "MY",
+            "attention": "Ms Who",
+            "phone1": "03-65218792",
+            "email": "woo@meow.com.my"
+        }
+    ]
+}

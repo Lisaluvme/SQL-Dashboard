@@ -1,0 +1,34 @@
+{
+   "docno": "--JO-Test--",
+   "docdate": "2025-11-04",
+   "code": "300-G0002",
+   "itemcode": "BOM-01/Black",
+   "qty": "2.00",
+   "uom": "UNIT",
+   "description": "Job Order - Edited",
+   "updatecount": 1,
+   "sdsdocdetail": [
+      {
+         "seq": 1,
+         "itemcode": "ISCT",
+         "description": "Industrial Style Round Coffee Table with Metal Leg what ever lah",
+         "qty": "10",
+         "uom": "UNIT"
+      },
+      {
+         "seq": 2,
+         "itemcode": "MISC",
+         "description": "Misc lor",
+         "qty": "2",
+         "uom": "UNIT",
+         "unitcost": "15.90"
+      },
+      {
+         "seq": 3,
+         "itemcode": "OL/LED/Beige",
+         "description": "Solvin LED solar-powered pendant lamp, outdoor(Beige)",
+         "qty": "3.00",
+         "unitcost": "122.75"
+      }
+   ]
+}

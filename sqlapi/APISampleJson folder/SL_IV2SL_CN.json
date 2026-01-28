@@ -1,0 +1,43 @@
+{
+   "docno":"--IVCN-Test--",
+   "docdate":"2025-10-18",
+   "code":"300-G0002",
+   "companyname":"G DELUXE HOTEL",
+   "description":"Sales CN - IV-00011",
+   "sdsdocdetail":[
+      {
+         "seq":1,
+         "itemcode":"SPM-King",
+         "description":"King Size 12inch Signature Double Posture Spring Mattress",
+         "qty":"1",
+         "uom":"UNIT",
+         "unitprice":"1900",
+         "disc":"",
+         "tax":"",
+         "taxrate":"",
+         "taxamt":"0.00",
+         "taxinclusive":false,
+         "amount":"1900",
+         "fromdoctype": "IV",
+         "fromdockey": 37,
+         "fromdtlkey": 39
+      },
+      {
+         "seq":2,
+         "itemcode":"SPM-Queen",
+         "description":"Queen Size 12inch Signature Double Posture Spring Mattress",
+         "qty":"1",
+         "uom":"UNIT",
+         "unitprice":"1400",
+         "disc":"",
+         "tax":"",
+         "taxrate":"",
+         "taxamt":"0.00",
+         "taxinclusive":false,
+         "amount":"1400",
+         "fromdoctype": "IV",
+         "fromdockey": 39,
+         "fromdtlkey": 40
+      }
+   ]
+}

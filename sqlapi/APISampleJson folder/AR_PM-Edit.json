@@ -1,0 +1,31 @@
+{
+   "docno": "--PM Test--",
+   "docdate": "2025-08-04",
+   "postdate": "2025-08-04",
+   "description": "Payment For A/c - Edited",
+   "paymentmethod": "310-001",
+   "chequenumber": "Giro 123458",
+   "docamt": "3005.50",
+   "bankcharge": "0.50",
+   "updatecount": 1,
+   "sdsknockoff": [
+      {
+         "doctype": "IV",
+         "docno": "IV-00011",
+         "koamt": "2000.00",
+         "knockoff": true
+      },
+      {
+         "doctype": "DN",
+         "docno": "DN-00002",
+         "koamt": "300.00",
+         "knockoff": true
+      },
+      {
+         "doctype": "IV",
+         "docno": "IV-00006",
+         "koamt": "705.00",
+         "knockoff": true
+      }
+   ]
+}

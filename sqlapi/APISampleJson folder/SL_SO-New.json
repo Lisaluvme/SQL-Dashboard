@@ -1,0 +1,37 @@
+{
+   "docno":"--SO-Test--",
+   "docdate":"2025-11-04",
+   "code":"300-E0001",
+   "companyname":"EIGHT INFINITE CONCEPT",
+   "description":"SO With BOM",
+   "sdsdocdetail":[
+      {
+         "seq":1,
+         "itemcode":"CCE/Black-Chair",
+         "description":"Creative Curvy Modern Style Eames Chair (Black)",
+         "qty":"1",
+         "uom":"UNIT",
+         "unitprice":"85.00",
+         "disc":"",
+         "tax":"",
+         "taxrate":"",
+         "taxamt":"0.00",
+         "taxinclusive":false,
+         "amount":"85.00"
+      },
+      {
+         "seq":2,
+         "itemcode":"BOM-02/Red",
+         "description":"Premium PU Leather Ultimate Gaming Chair (Red)",
+         "qty":"5",
+         "uom":"UNIT",
+         "unitprice":"700.00",
+         "disc":"",
+         "tax":"",
+         "taxrate":"",
+         "taxamt":"0.00",
+         "taxinclusive":false,
+         "amount":"3500.00"
+      }
+   ]
+}

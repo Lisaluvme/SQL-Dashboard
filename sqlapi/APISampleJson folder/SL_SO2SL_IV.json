@@ -1,0 +1,43 @@
+{
+   "docno":"--IV-Test1--",
+   "docdate":"2025-08-16",
+   "code":"300-W0002",
+   "companyname":"WENDY DESIGN GROUP",
+   "description":"Invoice - SO-00005",
+   "sdsdocdetail":[
+      {
+         "seq":1,
+         "itemcode":"LD/Silver",
+         "description":"Intelligent tracks lightcycle desk light (Silver)",
+         "qty":"1",
+         "uom":"UNIT",
+         "unitprice":"650",
+         "disc":"",
+         "tax":"",
+         "taxrate":"",
+         "taxamt":"0.00",
+         "taxinclusive":false,
+         "amount":"650",
+         "fromdoctype": "SO",
+         "fromdockey": 18,
+         "fromdtlkey": 19
+      },
+      {
+         "seq":2,
+         "itemcode":"LD/White",
+         "description":"Intelligent tracks lightcycle desk light (White)",
+         "qty":"1",
+         "uom":"UNIT",
+         "unitprice":"650",
+         "disc":"",
+         "tax":"",
+         "taxrate":"",
+         "taxamt":"0.00",
+         "taxinclusive":false,
+         "amount":"650",
+         "fromdoctype": "SO",
+         "fromdockey": 18,
+         "fromdtlkey": 20
+      }
+   ]
+}

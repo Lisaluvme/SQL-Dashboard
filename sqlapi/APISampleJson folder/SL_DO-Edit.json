@@ -1,0 +1,42 @@
+{
+   "docno": "--DO-Test--",
+   "docdate": "2025-10-08",
+   "postdate": "2025-10-08",
+   "taxdate": "2025-10-08",
+   "code": "300-G0002",
+   "companyname": "G DELUXE HOTEL 888888",
+   "description": "Delivery Order",
+   "updatecount": 1,
+   "sdsdocdetail": [
+      {
+         "dtlkey": 99,
+         "seq": 1,
+         "itemcode": "ISCT",
+         "description": "Industrial Style Round Coffee Table 9898989898 ah",
+         "qty": "10",
+         "uom": "UNIT",
+         "unitprice": "305.50",
+         "disc": "",
+         "tax": "",
+         "taxrate": "",
+         "taxamt": "0.00",
+         "taxinclusive": false,
+         "amount": "3055.00"
+      },
+      {
+         "dtlkey": 100,
+         "seq": 2,
+         "itemcode": "MISC",
+         "description": "Misc lor",
+         "qty": "1",
+         "uom": "UNIT",
+         "unitprice": "4.50",
+         "disc": "",
+         "tax": "",
+         "taxrate": "",
+         "taxamt": "0.00",
+         "taxinclusive": false,
+         "amount": "4.50"
+      }
+   ]
+}

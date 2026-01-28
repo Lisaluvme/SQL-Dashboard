@@ -1,0 +1,16 @@
+{
+	"docno":"--XF-Test--",
+	"docdate":"2025-07-09",
+	"description":"Stock Transfer",
+	"sdsdocdetail": [
+		{
+			"seq":1,
+			"itemcode":"Pepsi",
+			"fromlocation":"KL",
+			"tolocation":"----",
+			"description":"Pepsi 250ml",
+			"qty":4,
+			"uom":"Bottle"
+		}
+	]
+}

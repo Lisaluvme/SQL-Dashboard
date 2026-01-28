@@ -1,0 +1,19 @@
+{
+   "docno":"--CF Test--",
+   "code":"300-G0002",
+   "docdate":"2025-09-04",
+   "postdate":"2025-09-04",
+   "description":"Payment For A/c",
+   "paymentmethod":"310-001",
+   "chequenumber":"Giro 9803158",
+   "docamt":"200.50",
+   "bankcharge":"0.00",
+   "sdsknockoff":[
+      {
+         "doctype":"PM",
+         "docno":"--PM Test--",
+         "koamt":"200.50",
+         "knockoff":true
+      }
+   ]
+}

@@ -1,0 +1,37 @@
+{
+	"code":"OISHI250",
+	"description":"OISHI GREEN TEA Honey Lemon 250ml",
+	"stockgroup":"OTHERS",
+	"stockcontrol": true,
+	"costingmethod":1,
+	"serialnumber":false,
+	"sdsuom": [
+		{
+			"uom":"Bottle",
+			"rate":"1",
+			"refcost":"2",
+			"refprice":"3",
+			"isbase":true
+		},
+		{
+			"uom":"Pack",
+			"rate":"6",
+			"refcost":"10",
+			"refprice":"15",
+			"isbase":false
+		},
+		{
+			"uom":"Carton",
+			"rate":"24",
+			"refcost":"35",
+			"refprice":"50",
+			"isbase":false
+		}
+	],
+    "sdsbarcode": [
+        {
+            "barcode": "112345",
+            "uom": "Bottle"
+        }
+    ]
+}

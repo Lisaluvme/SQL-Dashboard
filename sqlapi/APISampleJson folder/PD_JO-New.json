@@ -1,0 +1,9 @@
+{
+    "docno": "--JO-Test--",
+    "docdate": "2025-11-04",
+    "code":"300-G0002",
+    "description": "Job Order",
+    "itemcode": "BOM-01/Black",
+    "qty": "2.00",
+    "uom": "UNIT"
+}

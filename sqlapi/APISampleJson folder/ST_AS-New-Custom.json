@@ -1,0 +1,24 @@
+{
+    "docno": "--AS-Test--",
+    "docdate": "2025-12-16",
+    "description": "Stock Assembly-Custom Raw Material",
+    "itemcode": "BOM-01/Black",
+    "qty": "2.00",
+    "uom": "UNIT",
+    "sdsdocdetail": [
+      {
+         "seq":1,
+         "itemcode":"RM-01",
+         "description":"Headrest",
+         "qty":"10",
+         "uom":"UNIT"
+      },
+      {
+         "seq":2,
+         "itemcode":"RM-05",
+         "description":"Backrest Recline Lock",
+         "qty":"3",
+         "uom":"UNIT"
+      }
+    ]
+}

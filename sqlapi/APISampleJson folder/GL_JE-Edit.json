@@ -1,0 +1,88 @@
+{
+   "docno": "--JE-Test--",
+   "docdate": "2025-09-23",
+   "postdate": "2025-09-23",
+   "taxdate": "2025-09-23",
+   "description": "KL Branch - Month End (09.2025) - Erza Scarlet",
+   "updatecount": 1,
+   "sdsdocdetail": [
+      {
+         "seq": 1,
+         "code": "904-000",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet",
+         "tax": "",
+         "taxrate": "",
+         "taxinclusive": "False",
+         "dr": 5000,
+         "cr": 0,
+         "localdr": 5000,
+         "localcr": 0,
+         "taxableamt": 0
+      },
+      {
+         "seq": 2,
+         "code": "420-000",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet - EPF",
+         "tax": "",
+         "taxrate": "",
+         "taxinclusive": "False",
+         "dr": -550,
+         "cr": 0,
+         "localdr": -550,
+         "localcr": 0,
+         "taxableamt": 0
+      },
+      {
+         "seq": 3,
+         "code": "430-000",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet - Socso",
+         "tax": "",
+         "taxrate": "",
+         "taxinclusive": "False",
+         "dr": -24.75,
+         "cr": 0,
+         "localdr": -24.75,
+         "localcr": 0,
+         "taxableamt": 0
+      },
+      {
+         "seq": 4,
+         "code": "430-200",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet - EIS",
+         "tax": "",
+         "taxrate": "",
+         "taxinclusive": "False",
+         "dr": -9.9,
+         "cr": 0,
+         "localdr": -9.9,
+         "localcr": 0,
+         "taxableamt": 0
+      },
+      {
+         "seq": 5,
+         "code": "430-100",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet - PCB",
+         "tax": "",
+         "taxrate": "",
+         "taxinclusive": "False",
+         "dr": -59.95,
+         "cr": 0,
+         "localdr": -59.95,
+         "localcr": 0,
+         "taxableamt": 0
+      },
+      {
+         "seq": 6,
+         "code": "310-001",
+         "description": "KL Branch - Month End (09.2025) - Erza Scarlet - Net Pay",
+         "tax": "",
+         "taxrate": "",
+         "taxinclusive": "False",
+         "dr": 0,
+         "cr": 4355.4,
+         "localdr": 0,
+         "localcr": 4355.4,
+         "taxableamt": 0
+      }
+   ]
+}
